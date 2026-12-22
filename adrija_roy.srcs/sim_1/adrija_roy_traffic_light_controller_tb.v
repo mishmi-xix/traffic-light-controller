@@ -1,0 +1,32 @@
+`timescale 1ns / 1ps
+// Module: adrija_roy_traffic_light_controller_tb
+// Modified by: Adrija Roy
+// Based on the Traffic Light Controller project by Arjun Narula
+
+module adrija_roy_traffic_light_controller_tb;
+reg clk,rst;
+wire [2:0]light_M1;
+wire [2:0]light_S;
+wire [2:0]light_MT;
+wire [2:0]light_M2;
+adrija_roy_traffic_light_controller dut(.clk(clk) , .rst(rst) , .light_M1(light_M1) , .light_S(light_S)  ,.light_M2(light_M2),.light_MT(light_MT)   );
+initial
+begin
+    clk=1'b0;
+    forever #(1000000000/2) clk=~clk;
+end
+initial
+begin
+    rst=0;
+    #1000000000;
+    rst=1;
+    #1000000000;
+    rst=0;
+    #(200.0*1000000000);
+    $finish;
+    end
+
+
+
+
+endmodule
